@@ -1,0 +1,540 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+
+// `url` is the program's own affiliate signup page (affiliate-recruiting). The reader signs up to promote.
+// `myUrl` is Corey's own CUSTOMER referral link (reader buys or tries the tool). Sources: redefiningretirement.io
+// resources page and start.redefiningretirement.io creator-tools page. Programs without `myUrl` have no link of his yet.
+const programs = [
+  {
+    "name": "Beehiiv",
+    "what": "Newsletter platform",
+    "commission": "50%, up to 55% to 60% at higher tiers",
+    "recurs": "12 months",
+    "cookie": "60 days",
+    "payout": "Monthly on the 15th, via Dub",
+    "notes": "No branded search ads. Can't use your own link",
+    "label": "beehiiv.com/partners",
+    "url": "https://www.beehiiv.com/partners",
+    "myUrl": "https://www.beehiiv.com?via=rr-aff-post",
+    "perk": "20% off your first 3 months when you sign up through my link (use code GENX20 at checkout). There's a free plan too, and a free trial on the paid plans."
+  },
+  {
+    "name": "Kit (ConvertKit)",
+    "what": "Email marketing",
+    "commission": "50%",
+    "recurs": "First 12 months, plus 10% recurring after that if you refer 10+ paying customers a year",
+    "cookie": "90 days",
+    "payout": "Runs on PartnerStack. Withdraw from $5, commissions held 31 days",
+    "notes": "Paid-ad referrals don't count toward tiers",
+    "label": "kit.com/affiliate",
+    "url": "https://kit.com/affiliate",
+    "myUrl": "https://partners.convertkit.com/ckmedia",
+    "perk": "14-day free trial, no credit card needed. There's a free plan too."
+  },
+  {
+    "name": "AWeber",
+    "what": "Email marketing, with done-for-you setup",
+    "commission": "30% (40% at 100+ paid referrals a year, 50% at 500+)",
+    "recurs": "Lifetime of the paid account",
+    "cookie": "90 days",
+    "payout": "Monthly via PayPal, net 30",
+    "notes": "Not my first pick for email (that's Beehiiv and Kit), but a good fit for B2B and bigger companies since they offer done-for-you setup services. I've been paid by AWeber for 13 to 14 years. Free to join. Free plan referrals earn nothing until they upgrade",
+    "label": "aweber.com/affiliates.htm",
+    "url": "https://www.aweber.com/affiliates.htm",
+    "myUrl": "https://www.coreykoehlermedia.com/aweber",
+    "perk": "There's a free plan too."
+  },
+  {
+    "name": "systeme.io",
+    "what": "All-in-one funnels, email, courses",
+    "commission": "60%",
+    "recurs": "Lifetime",
+    "cookie": "Lifetime (lead tagged to you once they sign up free)",
+    "payout": "PayPal or wire, $30 minimum, monthly",
+    "notes": "Free to join, no application",
+    "label": "systeme.io/affiliate-program",
+    "url": "https://systeme.io/affiliate-program"
+  },
+  {
+    "name": "HighLevel (GoHighLevel)",
+    "what": "CRM and marketing for agencies and small business",
+    "commission": "40%",
+    "recurs": "Recurring (length not stated on page)",
+    "cookie": "Not listed",
+    "payout": "Not listed",
+    "notes": "Best fit if your readers run a service business",
+    "label": "gohighlevel.com/affiliate",
+    "url": "https://www.gohighlevel.com/affiliate",
+    "myUrl": "https://coreykmedia.com/highlevel",
+    "perk": "14-day free trial."
+  },
+  {
+    "name": "HubSpot",
+    "what": "CRM, marketing, sales",
+    "commission": "30%",
+    "recurs": "Up to 1 year",
+    "cookie": "180 days",
+    "payout": "Direct deposit or PayPal, $10 minimum",
+    "notes": "Runs on Impact. Application reviewed in 2 to 3 days",
+    "label": "hubspot.com/partners/affiliates",
+    "url": "https://www.hubspot.com/partners/affiliates"
+  },
+  {
+    "name": "Thinkific",
+    "what": "Online course platform",
+    "commission": "30% (flat $150/mo on Plus plans)",
+    "recurs": "Lifetime of the customer",
+    "cookie": "90 days",
+    "payout": "Not listed",
+    "notes": "Runs on PartnerStack",
+    "label": "thinkific.com/affiliates",
+    "url": "https://www.thinkific.com/affiliates"
+  },
+  {
+    "name": "Teachable",
+    "what": "Online course platform",
+    "commission": "30%",
+    "recurs": "First 12 months",
+    "cookie": "30 days",
+    "payout": "Not listed",
+    "notes": "Application reviewed in 2 to 3 days",
+    "label": "teachable.com/partners",
+    "url": "https://teachable.com/partners"
+  },
+  {
+    "name": "Podia",
+    "what": "Courses, downloads, community",
+    "commission": "20%",
+    "recurs": "Up to 12 months",
+    "cookie": "31 days",
+    "payout": "$50 minimum, paid after 30 days",
+    "notes": "",
+    "label": "affiliates.podia.com",
+    "url": "https://affiliates.podia.com"
+  },
+  {
+    "name": "ClickFunnels",
+    "what": "Sales funnels",
+    "commission": "30%",
+    "recurs": "Ongoing while active",
+    "cookie": "45 days",
+    "payout": "$100 minimum, via Tipalti, 1st and 15th",
+    "notes": "45-day hold before payout",
+    "label": "clickfunnels.com (Affiliate Center)",
+    "url": "https://www.clickfunnels.com"
+  },
+  {
+    "name": "Riverside",
+    "what": "Podcast and video recording",
+    "commission": "Up to 20% (25% tier per PartnerStack listing)",
+    "recurs": "Recurring (exact length depends on your agreement)",
+    "cookie": "Unverified",
+    "payout": "Monthly, about 60 days after sale",
+    "notes": "Runs on PartnerStack. Approval needed",
+    "label": "riverside.com/affiliate-program",
+    "url": "https://riverside.com/affiliate-program",
+    "myUrl": "https://riverside.sjv.io/c/2647056/3200238/28064?subId1=rr-resources",
+    "perk": "Free plan, and a 14-day free trial on the paid plans."
+  },
+  {
+    "name": "SavvyCal",
+    "what": "Scheduling links",
+    "commission": "25%",
+    "recurs": "Not stated",
+    "cookie": "Not stated",
+    "payout": "Not stated",
+    "notes": "No ads, no coupon sites",
+    "label": "savvycal.getrewardful.com",
+    "url": "https://savvycal.getrewardful.com"
+  }
+];
+
+// Verified Oct 30, 2026. "verified" = read on the brand's or network's own page that day.
+// "unverified" = seen on a third-party directory or the network listing only. Say so on the page.
+// TODO(Corey): Impact has no personal link yet. Swap IMPACT_URL for your own Impact referral link when you have it.
+const DUB_URL = 'https://partners.dub.co/register?via=corey-lee-koehler-txtz';
+const PARTNERSTACK_URL = 'https://try.partnerstack.com/rr-affguide';
+const IMPACT_URL = 'https://app.impact.com/signup/none/create-new-mediapartner-account-flow.ihtml';
+
+const networks = [
+  {
+    "name": "Dub",
+    "tagline": "A marketplace of affiliate programs. Join once, then apply to the programs you want to promote.",
+    "fit": "Good for newsletter, creator and AI tool audiences.",
+    "url": DUB_URL,
+    "cta": "Join Dub (free)",
+    "source": "Listings checked on dub.co/marketplace, Oct 30, 2026.",
+    "programs": [
+      { "name": "Beehiiv", "terms": "50% per sale for 1 year, up to $15,000 per customer", "status": "Recurring for 1 year", "myUrl": "https://www.beehiiv.com?via=rr-aff-post", "perk": "20% off your first 3 months when you sign up through my link (use code GENX20 at checkout). There's a free plan too, and a free trial on the paid plans." },
+      { "name": "Wispr Flow", "terms": "Up to 50% per sale for 1 year", "status": "Recurring for 1 year", "myUrl": "https://wisprflow.ai/r/COREY24", "perk": "Free plan." },
+      { "name": "Polymarket", "terms": "20% revenue share for the customer's lifetime on prediction and perps trading", "status": "Recurring for the customer's lifetime. I'm approved in this program, and it pays on trading activity, not a subscription", "myUrl": "https://polymarket.com?via=rr-affguide", "perk": "Only promote it if it fits your audience, and check that it's available where your readers live." },
+      { "name": "Granola", "terms": "$20 per lead", "status": "Flat fee, NOT recurring. Listed here because it's on Dub", "myUrl": "https://go.granola.ai/rr-resources", "perk": "Free plan." }
+    ]
+  },
+  {
+    "name": "PartnerStack",
+    "tagline": "Strong for B2B and SaaS. Most of the brands sell software to other businesses, which is a good fit if your readers run a business or sell to one.",
+    "fit": "Free for partners. Each brand approves you separately.",
+    "url": PARTNERSTACK_URL,
+    "cta": "Join PartnerStack (free)",
+    "source": "Listings read on market.partnerstack.com, Oct 30, 2026. Terms are the brand's own wording on the listing, so confirm when you apply.",
+    "programs": [
+      { "name": "Kit", "terms": "50% of each referral's first 12 months, plus 10% recurring if you refer 10+ paying customers a year", "status": "Recurring for 12 months, then 10% after 10+ referrals (verified on Kit's own page)", "myUrl": "https://partners.convertkit.com/ckmedia", "perk": "14-day free trial, no credit card needed. There's a free plan too." },
+      { "name": "Leadpages", "terms": "30% recurring for the first 12 months", "status": "Recurring for 12 months (per listing)" },
+      { "name": "Teachable", "terms": "30% recurring", "status": "Recurring (per listing). The table above says first 12 months, so check" },
+      { "name": "Instantly", "terms": "Up to 40% lifetime on software sales", "status": "Lifetime recurring (per listing). Unverified beyond the listing" },
+      { "name": "Manychat", "terms": "30% to 50% recurring", "status": "Recurring (per listing). Length not stated" }
+    ]
+  },
+  {
+    "name": "Impact",
+    "tagline": "A big marketplace with thousands of brands. Plenty of it is one-time pay, so filter for the recurring ones.",
+    "fit": "Free for creators. The brand reviews your application.",
+    "url": IMPACT_URL,
+    "cta": "Join Impact (free)",
+    "source": "Network confirmed on each brand's own affiliate page, Oct 30, 2026. Shopify and Squarespace also run here but pay one-time, so they're not listed.",
+    "programs": [
+      { "name": "HubSpot", "terms": "30% for up to 1 year", "status": "Recurring for up to 1 year (verified on HubSpot's page)" },
+      { "name": "Omnisend", "terms": "20% recurring for up to 24 months", "status": "Recurring for up to 24 months (verified on Omnisend's page)" },
+      { "name": "Krisp", "terms": "30% for 12 months", "status": "Unverified. Seen on a third-party directory only" },
+      { "name": "Namecheap", "terms": "35% recurring", "status": "Unverified. Seen on a third-party directory only" }
+    ]
+  }
+];
+
+const checklist = [
+  "It's a tool I actually use, or would use anyway",
+  'It pays recurring, not one-and-done',
+  'The cookie is decent (30 days or more is a good floor)',
+  'It fits my readers, not just my wallet',
+  'I can explain it in two sentences without hype',
+  'I read the terms myself (no-ads rules, payout minimums, approval)',
+];
+
+const prompts = [
+  { label: 'Match', text: "Here's what I do and who I help: [describe]. Which of these recurring affiliate programs fit my audience best, and why?" },
+  { label: 'Check', text: 'Look up the current affiliate terms for [program]. Is it still recurring, for how long, and what\'s the cookie length?' },
+  { label: 'Find more', text: 'Find recurring affiliate programs for tools people in [my niche] already pay for monthly. Only include ones with official affiliate pages.' },
+  { label: 'Pair it', text: 'I sell or do [my offer]. Which of these tools would my customers need alongside it, and how could I mention them naturally?' },
+  { label: 'Brainstorm', text: "Here's what I do, who I help, and the tools I already use: [describe]. List 10 recurring affiliate programs on Dub, PartnerStack, or Impact that fit, and tell me which 3 I could honestly recommend first." },
+  { label: 'First post', text: "Help me outline an honest review of [tool] I've actually used, with my affiliate link and a clear disclosure." },
+];
+
+// Beehiiv home base link. Corey's referral link for this lead magnet (via=rr-aff-post). Customer referral link.
+const BEEHIIV_URL = 'https://www.beehiiv.com?via=rr-aff-post';
+// Offer links, same URLs the Playbook and Fast Track thank-you pages use.
+const COMPASS_URL = 'https://redefiningretirement.io/products/the-gen-exit-compass';
+const KIT_URL = 'https://redefiningretirement.io/products/newsletter-ai-fast-track-kit';
+---
+
+<Layout
+  title="The Recurring Affiliate Programs Cheat Sheet | Redefining Retirement"
+  description="Your Recurring Affiliate Programs Cheat Sheet: a table of recurring programs, a quick checklist, and AI prompts."
+  type="article"
+  noindex={true}
+  bare={true}
+>
+  <article class="section">
+    <div class="container narrow">
+
+      <header class="article-header">
+        <span class="tag">Free Cheat Sheet</span>
+        <h1 class="article-title">The Recurring Affiliate Programs Cheat Sheet</h1>
+        <p class="article-deck">Recommend a tool once. Keep getting paid while they keep using it.</p>
+      </header>
+
+      <p class="scope-note"><strong>Quick note:</strong> This is by no means every affiliate opportunity out there. These are a bunch I use now, have used in the past, or have heard good things about.</p>
+
+      <div class="callout">
+        <p class="callout-label">Start here: Beehiiv as home base</p>
+        <p>If you only do one thing, start a newsletter and make it your home base. Social platforms change the rules whenever they want. Your email list is yours. Every recommendation on this sheet works better when you send it to people who already know you, and <a href={BEEHIIV_URL} rel="sponsored noopener" target="_blank">Beehiiv</a> itself is one of the better recurring programs on the list. Beehiiv also works as a blog. Your posts live on the web, search engines pick them up, and that brings people to your site. That's partly how I make Beehiiv affiliate sales myself, just by writing reviews. If you sign up through my link and use code GENX20 at checkout, you get 20% off your first 3 months. There's a free plan too.</p>
+      </div>
+
+      <section class="block">
+        <h2>Why recurring</h2>
+        <p>Most affiliate links pay you once. Somebody buys, you get a check, and that's the end of it. Recurring programs work different. You recommend a tool once, and as long as that person keeps paying for it, you keep getting a cut, either for a set stretch (like 12 months) or for as long as they stay. It's the plant-it-once, keep-watering kind of income.</p>
+        <p>It won't make you rich overnight and nobody can promise you a number. But if you're already using good tools and talking about them, this is a quiet way to get paid for advice you'd give anyway.</p>
+      </section>
+
+      <section class="block">
+        <h2>How to pick (quick checklist)</h2>
+        <ul class="checklist">
+          {checklist.map((item, i) => (
+            <li><label class="check-item"><input type="checkbox" data-id={`c-${i}`} /><span>{item}</span></label></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>The programs</h2>
+        <p class="note">"Not listed," "not stated," and "unverified" mean I couldn't find it on the official page.</p>
+        <!-- TODO(Corey): replace each Sign up link with your affiliate link when you have it. -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Program</th><th>What it is</th><th>Commission</th><th>How long it recurs</th><th>Cookie</th><th>Payout</th><th>Notes</th><th>Sign up</th>
+              </tr>
+            </thead>
+            <tbody>
+              {programs.map((p) => (
+                <tr>
+                  <td data-label="Program"><strong>{p.name}</strong></td>
+                  <td data-label="What it is">{p.what}</td>
+                  <td data-label="Commission">{p.commission}</td>
+                  <td data-label="How long it recurs">{p.recurs}</td>
+                  <td data-label="Cookie">{p.cookie}</td>
+                  <td data-label="Payout">{p.payout}</td>
+                  <td data-label="Notes">{p.notes}</td>
+                  <td data-label="Sign up"><a href={p.url} rel="sponsored noopener" target="_blank">{p.label}</a>{p.myUrl && (<span class="my-link"><br /><a href={p.myUrl} rel="sponsored noopener" target="_blank">Try it with my link</a>{p.perk && (<span class="perk">{p.perk}</span>)}</span>)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <section class="block networks" id="networks">
+        <p class="net-kicker">Where to find more programs</p>
+        <h2>Affiliate networks and marketplaces</h2>
+        <p class="net-intro">A network lets you join once and apply to a lot of programs from one account. These are three I use. I focused on programs that pay recurring, since that's the point of this sheet. Terms change, so "verified" below means I read it on the brand's own page on Oct 30, 2026.</p>
+        <div class="net-grid">
+          {networks.map((n) => (
+            <div class="net-card">
+              <div class="net-head">
+                <h3>{n.name}</h3>
+                <span class="net-badge">I use this</span>
+              </div>
+              <p class="net-tag">{n.tagline}</p>
+              <p class="net-fit">{n.fit}</p>
+              <p class="net-label">Example recurring programs</p>
+              <ul class="net-programs">
+                {n.programs.map((pr) => (
+                  <li>
+                    <strong>{pr.name}</strong>: {pr.terms}
+                    <span class="net-status">{pr.status}</span>
+                    {pr.myUrl && (<a class="net-mine" href={pr.myUrl} rel="sponsored noopener" target="_blank">Try it with my link</a>)}
+                    {pr.perk && (<span class="net-perk">{pr.perk}</span>)}
+                  </li>
+                ))}
+              </ul>
+              <p class="net-source">{n.source}</p>
+              <a class="net-cta" href={n.url} rel="sponsored noopener" target="_blank">{n.cta} &rarr;</a>
+            </div>
+          ))}
+        </div>
+        <p class="net-more">These are just a few of the many affiliate marketplaces out there. They're the ones I use, not the only ones.</p>
+        <div class="net-prompt">
+          <p class="prompt-label">Not sure what you could promote? Try this prompt</p>
+          <pre>List the software, tools and services I pay for every month, plus the ones I recommend to friends without being asked. Then tell me which of those have an affiliate program that pays recurring, and which network or marketplace hosts each one.</pre>
+        </div>
+      </section>
+
+      <section class="block find-more" id="find-more">
+        <h2>Find more programs</h2>
+        <p><a href="https://www.offervault.com/" target="_blank" rel="noopener">OfferVault</a> is an affiliate search engine with a ton of offers to browse. It's not one of my programs and that's a plain link, nothing to earn on my end. Not all of the offers are recurring, so don't expect every listing to fit this sheet. It will help you find things you wouldn't have thought to look for.</p>
+        <p class="tip"><strong>Tip:</strong> search or filter for "recurring" first. Then check each program's own page for the real terms, since listings can be out of date.</p>
+        <div class="net-prompt">
+          <p class="prompt-label">Try this prompt with what you find</p>
+          <pre>Here are 5 affiliate offers I found on OfferVault: [paste them]. For each one, tell me if it pays recurring or one time, what to check on the program's own page, and whether it fits my audience: [describe]. Then rank them from best fit to worst.</pre>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Copy and paste AI prompts</h2>
+        <p>Paste these into ChatGPT, Claude, Gemini, or your favorite AI. Swap the [brackets] for your own details.</p>
+        {prompts.map((p) => (
+          <div class="prompt-block">
+            <div class="ap-head">
+              <p class="prompt-label">{p.label}</p>
+              <button type="button" class="copy-btn" data-copy>Copy</button>
+            </div>
+            <pre>{p.text}</pre>
+          </div>
+        ))}
+      </section>
+
+      <section class="block more">
+        <h2>More free guides</h2>
+        <ul>
+          <li><a href="/guides/ai-newsletter-fast-track/">Get Your First 50 Email Subscribers: the Fast-Track Checklist</a></li>
+          <li><a href="/guides/gen-exit-playbook/">The Gen eXit Playbook: the Five Plays I Used to Build My Own Paycheck After Getting Let Go</a></li>
+        </ul>
+      </section>
+
+      <section class="next-box" id="whats-next">
+        <h2>What's next?</h2>
+        <p class="next-intro">Two ways to keep going. Pick the one that fits where you are. The cheat sheet is yours either way.</p>
+        <div class="next-grid">
+          <div class="next-card">
+            <p class="next-label">The Gen eXit Compass</p>
+            <p class="next-price">$27</p>
+            <p>Found a few programs that look good? The Compass helps you figure out where they fit in your exit plan. You run your 25 years of experience through 7 AI prompts and end up with a direction that's yours.</p>
+            <a class="btn btn-cta next-cta" href={COMPASS_URL} data-offer="gen-exit-compass" data-name="The Gen eXit Compass" data-price="27">Get The Gen eXit Compass for $27</a>
+          </div>
+          <div class="next-card">
+            <p class="next-label">The Newsletter AI Fast-Track Kit</p>
+            <p class="next-price">$27</p>
+            <p>A newsletter is where affiliate links actually earn, because the people reading already know you. The Kit gives you fill-in-the-blank AI prompts, my welcome email script and a signup page prompt, so you get your list live in one sitting.</p>
+            <a class="btn btn-cta next-cta" href={KIT_URL} data-offer="newsletter-ai-fast-track-kit" data-name="The Newsletter AI Fast-Track Kit" data-price="27">Get The Fast-Track Kit for $27</a>
+          </div>
+        </div>
+        <p class="next-small">Starting a newsletter? <a href={BEEHIIV_URL} rel="sponsored noopener" target="_blank">Try Beehiiv with my link</a> and use code GENX20 at checkout for 20% off your first 3 months. There's a free plan too.</p>
+      </section>
+
+      <div class="fine">
+        <p><em>Some links on this page are affiliate links, including Dub and PartnerStack, and I may earn a commission or referral reward if you join. I've used Beehiiv, Kit, Dub, PartnerStack and Impact myself. The rest are ones I've used in the past or have heard good things about, and this is by no means every affiliate opportunity out there. Read the terms and try a tool before you recommend it.</em></p>
+        <p><em>Terms checked Oct 2026. They change, so confirm before you promote. "Not listed" or "unverified" means I couldn't find it on the official page. Nothing here is a promise of income.</em></p>
+      </div>
+
+    </div>
+  </article>
+
+<script is:inline>
+  (function () {
+    window.dataLayer = window.dataLayer || [];
+
+    // Fire on page load. This page is only reachable via the Beehiiv signup redirect.
+    // Used by Meta Pixel - Lead in GTM, same event as the Playbook and Fast Track thank-you pages.
+    window.dataLayer.push({ event: 'subscriber_signup_confirmed' });
+
+    // Carry UTM + fbclid + gclid through to the checkout links, then fire begin_checkout on click.
+    var params = new URLSearchParams(window.location.search);
+    var passthrough = new URLSearchParams();
+    params.forEach(function (value, key) {
+      if (key.indexOf('utm_') === 0 || key === 'fbclid' || key === 'gclid') passthrough.append(key, value);
+    });
+    document.querySelectorAll('.next-cta').forEach(function (btn) {
+      if ([...passthrough].length) {
+        var url = new URL(btn.href, window.location.origin);
+        passthrough.forEach(function (value, key) { url.searchParams.set(key, value); });
+        btn.href = url.toString();
+      }
+      btn.addEventListener('click', function () {
+        var price = Number(btn.dataset.price);
+        window.dataLayer.push({
+          event: 'begin_checkout',
+          ecommerce: {
+            currency: 'USD',
+            value: price,
+            items: [{ item_id: btn.dataset.offer, item_name: btn.dataset.name, price: price, quantity: 1 }],
+          },
+        });
+      });
+    });
+  })();
+</script>
+
+  <style>
+    .narrow { max-width: 1120px; }
+    .next-box { margin-bottom: 2.5rem; }
+    .next-box h2 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+    .next-intro { color: var(--text-muted); margin-bottom: 1.1rem; }
+    .next-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+    .next-card { display: flex; flex-direction: column; background: var(--bg-subtle); border: 1px solid var(--border); border-top: 4px solid var(--blue); border-radius: var(--radius); padding: 1.25rem 1.4rem; }
+    .next-card p { margin: 0 0 0.75rem; line-height: 1.6; color: var(--text-muted); }
+    .next-card .next-label { font-size: 1.1rem; font-weight: 800; color: var(--text); margin-bottom: 0.1rem; }
+    .next-card .next-price { font-size: 1.5rem; font-weight: 800; color: var(--blue); margin-bottom: 0.6rem; }
+    .next-card a.next-cta, .next-card a.next-cta:hover, .next-card a.next-cta:visited { color: #ffffff; }
+    .next-cta { white-space: normal; line-height: 1.3; margin-top: auto; height: auto; min-height: 48px; padding: 0.6rem 1rem; font-size: 0.95rem; font-weight: 700; text-align: center; justify-content: center; }
+    .next-small { margin-top: 1rem; font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; }
+    @media (max-width: 700px) { .next-grid { grid-template-columns: minmax(0, 1fr); } }
+    .article-header { margin-bottom: 2rem; }
+    .article-title { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+    .article-deck { font-size: 1.1rem; color: var(--text-muted); line-height: 1.6; }
+    .callout { background: var(--bg-subtle); border-left: 4px solid var(--blue); border-radius: 0 var(--radius) var(--radius) 0; padding: 1.25rem 1.5rem; margin-bottom: 2.5rem; }
+    .callout p { margin: 0; color: var(--text-muted); line-height: 1.65; }
+    .callout-label { font-weight: 800; color: var(--text) !important; margin-bottom: 0.5rem !important; }
+    .block { margin-bottom: 2.75rem; }
+    .block h2 { font-size: 1.5rem; margin-bottom: 0.9rem; }
+    .block h3 { font-size: 1.15rem; margin: 2rem 0 0.75rem; }
+    .block p { color: var(--text-muted); line-height: 1.75; margin-bottom: 1rem; }
+    .note { font-size: 0.9rem; }
+    .checklist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+    .check-item { display: flex; gap: 0.7rem; align-items: flex-start; cursor: pointer; line-height: 1.5; }
+    .check-item input { margin-top: 0.3rem; width: 1.05rem; height: 1.05rem; accent-color: var(--blue); }
+    .check-item input:checked + span { color: var(--text-light); text-decoration: line-through; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+    table { border-collapse: collapse; width: 100%; font-size: 0.85rem; min-width: 960px; }
+    td:last-child { min-width: 150px; }
+    th { background: var(--bg-subtle); text-align: left; padding: 0.6rem 0.7rem; font-weight: 700; color: var(--text); border-bottom: 1px solid var(--border); }
+    td { padding: 0.6rem 0.7rem; vertical-align: top; border-bottom: 1px solid var(--border); color: var(--text-muted); line-height: 1.45; }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--text); }
+    td a { word-break: break-word; }
+    .networks { background: #fff8e8; border: 2px solid #e8b94a; border-radius: var(--radius); padding: 1.75rem 1.5rem; }
+    .net-kicker { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue) !important; margin: 0 0 0.25rem !important; }
+    .networks h2 { margin-top: 0; }
+    .net-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.25rem 0; }
+    .net-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.1rem 1.25rem; display: flex; flex-direction: column; }
+    .net-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .net-card h3 { margin: 0; font-size: 1.2rem; }
+    .net-badge { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #fff; background: var(--blue); border-radius: 999px; padding: 0.2rem 0.6rem; white-space: nowrap; }
+    .block .net-tag { font-size: 0.92rem; color: var(--text); margin-bottom: 0.4rem; line-height: 1.55; }
+    .block .net-fit { font-size: 0.85rem; margin-bottom: 0.75rem; }
+    .block .net-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text); margin-bottom: 0.4rem; }
+    .net-programs { list-style: none; padding: 0; margin: 0 0 0.9rem; display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.85rem; color: var(--text-muted); line-height: 1.45; }
+    .net-programs strong { color: var(--text); }
+    .net-status { display: block; font-size: 0.78rem; color: var(--text-light); font-style: italic; }
+    .block .net-source { font-size: 0.78rem; color: var(--text-light); margin-bottom: 1rem; line-height: 1.5; }
+    .net-cta { margin-top: auto; display: inline-block; text-align: center; padding: 0.65rem 1rem; background: var(--cta); color: #fff; font-weight: 700; border-radius: var(--radius); text-decoration: none; }
+    .net-cta:hover { background: var(--cta-hover); color: #fff; text-decoration: none; }
+    .block .net-more { font-weight: 700; color: var(--text); margin-bottom: 1rem; }
+    .net-prompt { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; }
+    .net-prompt pre { white-space: pre-wrap; font-family: ui-monospace, 'SF Mono', Consolas, monospace; font-size: 0.82rem; line-height: 1.6; color: var(--text-muted); margin: 0.5rem 0 0; }
+    @media (max-width: 860px) { .net-grid { grid-template-columns: 1fr; } }
+    .prompt-block { margin: 0.9rem 0 0; padding: 1.25rem 1.5rem; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius); }
+    .prompt-label { font-size: 0.85rem; font-weight: 700; color: var(--text) !important; margin: 0 !important; }
+    .prompt-block pre { white-space: pre-wrap; font-family: ui-monospace, 'SF Mono', Consolas, monospace; font-size: 0.82rem; line-height: 1.6; color: var(--text-muted); background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; margin: 0; }
+    .ap-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
+    .copy-btn { font-family: var(--font); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue); background: #fff; border: 1px solid var(--blue); border-radius: 999px; padding: 0.25rem 0.75rem; cursor: pointer; flex-shrink: 0; }
+    .copy-btn:hover, .copy-btn.copied { background: var(--blue); color: #fff; }
+    .more ul { padding-left: 1.2rem; }
+    .more li { margin-bottom: 0.4rem; }
+    .fine { border-top: 1px solid var(--border); padding-top: 1.25rem; }
+    .fine p { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; margin-bottom: 0.6rem; }
+
+    @media (max-width: 768px) {
+      table { min-width: 0; }
+      thead { display: none; }
+      tr { display: block; border-bottom: 1px solid var(--border); padding: 0.5rem 0; }
+      td { display: block; border: none; padding: 0.25rem 0.8rem; }
+      td::before { content: attr(data-label) ': '; font-weight: 700; color: var(--text); }
+    }
+  .scope-note { font-size: 0.95rem; color: var(--text-muted); margin: 0 0 1.25rem; }
+  .find-more .tip { background: var(--bg-subtle); border-radius: var(--radius); padding: 0.75rem 1rem; font-size: 0.92rem; }
+  .net-mine { display:block; font-size:.78rem; margin-top:.1rem; }
+  .my-link a { font-size:.85em; }
+  .perk { display:block; font-size:.78rem; color:var(--text-muted); margin-top:.15rem; line-height:1.35; }
+  .net-perk { display:block; font-size:.78rem; color:var(--text-muted); margin-top:.1rem; }
+</style>
+
+  <script is:inline>
+    (function () {
+      var copyBtns = Array.prototype.slice.call(document.querySelectorAll('[data-copy]'));
+      copyBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var container = btn.closest('.prompt-block');
+          var src = container ? container.querySelector('pre') : null;
+          if (!src) return;
+          var text = src.textContent.trim();
+          var done = function () {
+            var orig = btn.textContent;
+            btn.textContent = 'Copied!';
+            btn.classList.add('copied');
+            setTimeout(function () { btn.textContent = orig; btn.classList.remove('copied'); }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, done);
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = text; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta); done();
+          }
+        });
+      });
+    })();
+  </script>
+</Layout>
