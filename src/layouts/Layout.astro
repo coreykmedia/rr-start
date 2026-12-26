@@ -3,6 +3,7 @@ import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import AffiliateTracking from '../components/AffiliateTracking.astro';
+import FirstTouchAttribution from '../components/FirstTouchAttribution.astro';
 import '../styles/global.css';
 
 export interface Props {
@@ -29,6 +30,7 @@ const { bare, ...seoProps } = Astro.props;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
     <SEO {...seoProps} />
+    <FirstTouchAttribution />
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
