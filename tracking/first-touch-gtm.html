@@ -1,0 +1,161 @@
+<!--
+  GTM Custom HTML tag for container GTM-KCV3GWZ.
+  Paste this entire file into the tag. Do not add a <script> wrapper around it
+  if the GTM Custom HTML editor already provides one — if you paste into a blank
+  Custom HTML tag, keep the script tags below.
+
+  Trigger: All Pages (Page View).
+  This tag stores first-touch source + the latest /p/ post path in a cookie
+  scoped to .redefiningretirement.io. No personal data.
+-->
+<script>
+(function () {
+  if (window.__rrFirstTouchGtmBound) return;
+  window.__rrFirstTouchGtmBound = true;
+
+  var COOKIE = 'rr_ft';
+  var DAYS = 90;
+  var ROOT = 'redefiningretirement.io';
+
+  function isOurHost(hostname) {
+    hostname = String(hostname || '').toLowerCase();
+    return hostname === ROOT || hostname.slice(-(ROOT.length + 1)) === '.' + ROOT;
+  }
+
+  if (!isOurHost(location.hostname)) return;
+
+  function clip(value, max) {
+    value = String(value || '').trim();
+    if (!value) return '';
+    return value.length > max ? value.slice(0, max) : value;
+  }
+
+  function readCookie() {
+    var parts = ('; ' + document.cookie).split('; ' + COOKIE + '=');
+    if (parts.length < 2) return null;
+    try {
+      var parsed = JSON.parse(decodeURIComponent(parts.pop().split(';').shift()));
+      if (!parsed || typeof parsed !== 'object') return null;
+      return parsed;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeCookie(data) {
+    var expires = new Date(Date.now() + DAYS * 86400000).toUTCString();
+    document.cookie = COOKIE + '=' + encodeURIComponent(JSON.stringify(data)) +
+      '; expires=' + expires + '; path=/; SameSite=Lax; Secure; domain=.' + ROOT;
+  }
+
+  function queryParam(name) {
+    try {
+      return clip(new URL(location.href).searchParams.get(name), 180);
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function classifyReferrer(referrer) {
+    if (!referrer) return null;
+    var url;
+    try { url = new URL(referrer); } catch (e) { return null; }
+    if (isOurHost(url.hostname) || url.hostname === location.hostname) return null;
+
+    var host = url.hostname.toLowerCase();
+    var bare = host.replace(/^www\./, '');
+
+    if (/(^|\.)google\./.test(host) || bare === 'google.com') {
+      return { source: 'google', medium: 'organic' };
+    }
+    if (bare === 'bing.com') return { source: 'bing', medium: 'organic' };
+    if (bare === 'duckduckgo.com') return { source: 'duckduckgo', medium: 'organic' };
+    if (/(^|\.)yahoo\./.test(host)) return { source: 'yahoo', medium: 'organic' };
+    if (bare === 'ecosia.org') return { source: 'ecosia', medium: 'organic' };
+
+    if (/(^|\.)facebook\.com$/.test(host) || bare === 'fb.com' || bare === 'fb.me') {
+      return { source: 'facebook', medium: 'social' };
+    }
+    if (/(^|\.)instagram\.com$/.test(host)) return { source: 'instagram', medium: 'social' };
+    if (/(^|\.)linkedin\.com$/.test(host) || bare === 'lnkd.in') {
+      return { source: 'linkedin', medium: 'social' };
+    }
+    if (bare === 't.co' || bare === 'twitter.com' || bare === 'x.com') {
+      return { source: 'twitter', medium: 'social' };
+    }
+    if (/(^|\.)pinterest\./.test(host)) return { source: 'pinterest', medium: 'social' };
+    if (bare === 'youtube.com' || bare === 'youtu.be' || bare === 'm.youtube.com') {
+      return { source: 'youtube', medium: 'social' };
+    }
+    if (/(^|\.)tiktok\.com$/.test(host)) return { source: 'tiktok', medium: 'social' };
+    if (/(^|\.)reddit\.com$/.test(host)) return { source: 'reddit', medium: 'social' };
+
+    return { source: clip(host, 180), medium: 'referral' };
+  }
+
+  function postPathFromUrl(href) {
+    if (!href) return '';
+    try {
+      var url = new URL(href);
+      if (!isOurHost(url.hostname)) return '';
+      if (url.pathname.indexOf('/p/') !== 0) return '';
+      return clip(url.pathname.replace(/\/+$/, '') || url.pathname, 180);
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function referredFromOurOtherHost() {
+    if (!document.referrer) return false;
+    try {
+      var host = new URL(document.referrer).hostname;
+      return isOurHost(host) && host !== location.hostname;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function firstTouchFromPage() {
+    var source = queryParam('utm_source');
+    var medium = queryParam('utm_medium');
+    var campaign = queryParam('utm_campaign');
+    if (source || medium || campaign) {
+      return {
+        source: source || 'direct',
+        medium: medium || '(none)',
+        campaign: campaign
+      };
+    }
+    var classified = classifyReferrer(document.referrer);
+    if (classified) {
+      return { source: classified.source, medium: classified.medium, campaign: '' };
+    }
+    return { source: 'direct', medium: '(none)', campaign: '' };
+  }
+
+  var existing = readCookie() || {};
+  var next = {
+    source: clip(existing.source, 180),
+    medium: clip(existing.medium, 180),
+    campaign: clip(existing.campaign, 180),
+    post: clip(existing.post, 180),
+    ts: existing.ts || 0
+  };
+
+  // Crossing between redefiningretirement.io and start is not a new first touch.
+  if (!next.source && !referredFromOurOtherHost()) {
+    var fresh = firstTouchFromPage();
+    next.source = fresh.source;
+    next.medium = fresh.medium;
+    next.campaign = fresh.campaign;
+    next.ts = Date.now();
+  }
+
+  var pathNow = postPathFromUrl(location.href);
+  var pathRef = postPathFromUrl(document.referrer);
+  if (pathNow) next.post = pathNow;
+  else if (pathRef) next.post = pathRef;
+
+  writeCookie(next);
+})();
+</script>
